@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>our six-month anniversary🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --cream: #fdf8f3; --blush: #f2d4c8; --rose: #c9736a; --deep: #5c3d3a; --soft: #e8d5cc; --text: #3a2a28; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--cream); font-family: 'Montserrat', sans-serif; color: var(--text); overflow-x: hidden; }
+  .heart-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+  .heart-bg span { position: absolute; bottom: -20px; animation: floatUp linear infinite; opacity: 0; font-size: 16px; }
+  @keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 0.4; } 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+  .page { display: none; min-height: 100vh; position: relative; z-index: 1; animation: fadeIn 0.8s ease; }
+  .page.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  #page-cover { flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; text-align: center; padding: 40px 20px; background: radial-gradient(ellipse at 50% 30%, #fce8e0 0%, var(--cream) 70%); }
+  .cover-date { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: var(--rose); margin-bottom: 30px; opacity: 0; animation: fadeIn 1s 0.3s forwards; }
+  .cover-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 10vw, 90px); font-weight: 300; line-height: 1.05; color: var(--deep); margin-bottom: 20px; opacity: 0; animation: fadeIn 1s 0.6s forwards; }
+  .cover-title em { font-style: italic; color: var(--rose); }
+  .cover-subtitle { font-size: 13px; letter-spacing: 2px; color: #a07870; margin-bottom: 60px; opacity: 0; animation: fadeIn 1s 0.9s forwards; }
+  .cover-btn { background: var(--deep); color: var(--cream); border: none; padding: 16px 48px; font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; cursor: pointer; border-radius: 40px; transition: all 0.3s ease; opacity: 0; animation: fadeIn 1s 1.2s forwards; box-shadow: 0 8px 30px rgba(92,61,58,0.2); }
+  .cover-btn:hover { background: var(--rose); transform: translateY(-3px); }
+  .cover-decoration { font-size: 28px; margin-bottom: 25px; opacity: 0; animation: fadeIn 1s 0.2s forwards; }
+  #page-menu { flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 60px 20px; background: var(--cream); }
+  .menu-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 6vw, 52px); font-weight: 300; font-style: italic; color: var(--deep); text-align: center; margin-bottom: 10px; }
+  .menu-sub { font-size: 11px; letter-spacing: 3px; color: var(--rose); text-align: center; text-transform: uppercase; margin-bottom: 60px; }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 860px; width: 100%; }
+  .menu-card { background: white; border: 1px solid var(--soft); border-radius: 16px; padding: 36px 28px; cursor: pointer; transition: all 0.35s ease; text-align: center; position: relative; overflow: hidden; }
+  .menu-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blush), var(--rose)); transform: scaleX(0); transition: transform 0.3s ease; }
+  .menu-card:hover::before { transform: scaleX(1); }
+  .menu-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(201,115,106,0.15); border-color: var(--blush); }
+  .menu-card .icon { font-size: 36px; margin-bottom: 16px; display: block; }
+  .menu-card .label { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--deep); margin-bottom: 8px; }
+  .menu-card .desc { font-size: 11px; color: #a07870; letter-spacing: 1px; line-height: 1.6; }
+  .back-btn { background: none; border: 1px solid var(--soft); color: var(--rose); padding: 10px 28px; font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; border-radius: 30px; margin-top: 40px; transition: all 0.3s; }
+  .back-btn:hover { background: var(--blush); border-color: var(--blush); }
+  .inner-page { flex-direction: column; align-items: center; justify-content: flex-start; min-height: 100vh; padding: 60px 24px 80px; background: var(--cream); }
+  .section-header { text-align: center; margin-bottom: 50px; }
+  .section-icon { font-size: 36px; margin-bottom: 12px; display: block; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 5vw, 48px); font-weight: 300; font-style: italic; color: var(--deep); margin-bottom: 8px; }
+  .section-line { width: 60px; height: 1px; background: var(--rose); margin: 12px auto 0; }
+  .story-block { max-width: 700px; width: 100%; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 50px rgba(92,61,58,0.08); margin-bottom: 30px; }
+  .photo-placeholder { width: 100%; aspect-ratio: 4/3; background: linear-gradient(135deg, var(--blush) 0%, var(--soft) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; overflow: hidden; }
+  .photo-placeholder img { width: 100%; height: 100%; object-fit: cover; display: none; }
+  .photo-placeholder.static-photo img { display: block; }
+  .photo-placeholder .ph-text { font-size: 40px; margin-bottom: 10px; }
+  .photo-placeholder .ph-label { font-size: 12px; letter-spacing: 2px; color: var(--rose); text-transform: uppercase; }
+  .photo-placeholder input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .story-text { padding: 30px 36px; }
+  .story-date { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--rose); margin-bottom: 12px; }
+  .story-heading { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; color: var(--deep); margin-bottom: 14px; line-height: 1.3; }
+  .story-body { font-size: 14px; line-height: 1.85; color: #6b4f4c; white-space: pre-line; }
+  .carousel-wrap { max-width: 700px; width: 100%; margin-bottom: 30px; }
+  .carousel-container { position: relative; width: 100%; aspect-ratio: 4/3; background: linear-gradient(135deg, var(--blush) 0%, var(--soft) 100%); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 50px rgba(92,61,58,0.12); }
+  .carousel-slide { display: none; width: 100%; height: 100%; }
+  .carousel-slide.active { display: block; }
+  .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.88); border: none; width: 48px; height: 48px; border-radius: 50%; font-size: 22px; cursor: pointer; z-index: 10; color: var(--deep); box-shadow: 0 4px 16px rgba(92,61,58,0.18); transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+  .carousel-btn:hover { background: white; transform: translateY(-50%) scale(1.08); }
+  .carousel-btn.prev { left: 14px; }
+  .carousel-btn.next { right: 14px; }
+  .carousel-counter { text-align: center; margin-top: 14px; font-size: 11px; letter-spacing: 3px; color: var(--rose); text-transform: uppercase; }
+  .carousel-dots { display: flex; justify-content: center; gap: 7px; margin-top: 10px; flex-wrap: wrap; }
+  .carousel-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--soft); cursor: pointer; transition: background 0.2s, transform 0.2s; }
+  .carousel-dot.active { background: var(--rose); transform: scale(1.3); }
+  .album-caption { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-style: italic; color: #a07870; text-align: center; padding: 0 10px; }
+  .letter-wrap { max-width: 620px; width: 100%; }
+  .letter-paper { background: white; border-radius: 20px; padding: 50px 50px; box-shadow: 0 10px 50px rgba(92,61,58,0.08); position: relative; margin-bottom: 30px; }
+  .letter-paper::before { content: '❝'; font-family: 'Cormorant Garamond', serif; font-size: 80px; color: var(--blush); position: absolute; top: 10px; left: 20px; line-height: 1; }
+  .letter-to { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--rose); margin-bottom: 24px; margin-top: 20px; }
+  .letter-body { font-family: 'Cormorant Garamond', serif; font-size: 20px; line-height: 1.9; color: var(--deep); font-style: italic; }
+  .letter-sign { margin-top: 40px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #a07870; text-align: right; }
+  .moments-list { max-width: 700px; width: 100%; display: flex; flex-direction: column; gap: 20px; margin-bottom: 30px; }
+  .moment-item { display: flex; align-items: flex-start; gap: 20px; background: white; border-radius: 16px; padding: 24px 28px; box-shadow: 0 5px 25px rgba(92,61,58,0.06); transition: transform 0.3s; }
+  .moment-item:hover { transform: translateX(6px); }
+  .moment-num { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; color: var(--blush); line-height: 1; min-width: 40px; }
+  .moment-text h4 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--deep); margin-bottom: 6px; }
+  .moment-text p { font-size: 13px; color: #8a6a67; line-height: 1.7; }
+  #page-final { flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 60px 24px; background: radial-gradient(ellipse at 50% 50%, #fce8e0 0%, var(--cream) 70%); text-align: center; }
+  .final-hearts { font-size: 50px; margin-bottom: 30px; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+  .final-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 8vw, 70px); font-weight: 300; color: var(--deep); margin-bottom: 20px; line-height: 1.1; }
+  .final-title em { font-style: italic; color: var(--rose); }
+  .final-text { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-style: italic; color: #8a6a67; max-width: 520px; line-height: 1.8; margin-bottom: 50px; }
+  .final-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary { background: var(--rose); color: white; border: none; padding: 14px 40px; font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; border-radius: 40px; transition: all 0.3s; box-shadow: 0 8px 25px rgba(201,115,106,0.3); }
+  .btn-primary:hover { background: var(--deep); transform: translateY(-3px); }
+  .btn-outline { background: none; color: var(--deep); border: 1px solid var(--deep); padding: 14px 40px; font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; border-radius: 40px; transition: all 0.3s; }
+  .btn-outline:hover { background: var(--deep); color: white; transform: translateY(-3px); }
+  .nav-dots { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 100; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--soft); cursor: pointer; transition: all 0.3s; }
+  .dot.active { background: var(--rose); transform: scale(1.4); }
+
+  /* ВЕРТИКАЛЬНОЕ ВИДЕО */
+  .video-vertical-wrap { max-width: 370px; width: 100%; margin: 0 auto 30px; }
+  .video-vertical-inner { position: relative; width: 100%; aspect-ratio: 9/16; background: linear-gradient(135deg, var(--blush) 0%, var(--soft) 100%); border-radius: 24px; overflow: hidden; box-shadow: 0 12px 50px rgba(92,61,58,0.18); }
+  .video-vertical-inner video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 24px; }
+
+  /* ТАЙМЛАЙН */
+  .timeline { max-width: 700px; width: 100%; position: relative; margin-bottom: 30px; padding-left: 44px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--blush), var(--rose), var(--blush)); }
+  .tl-item { display: flex; gap: 0; margin-bottom: 12px; position: relative; align-items: flex-start; }
+  .tl-dot { width: 14px; height: 14px; background: var(--rose); border-radius: 50%; border: 3px solid var(--cream); box-shadow: 0 0 0 2px var(--rose); flex-shrink: 0; margin-top: 5px; position: absolute; left: -38px; }
+  .tl-content { background: white; border-radius: 14px; padding: 20px 24px; width: 100%; box-shadow: 0 5px 20px rgba(92,61,58,0.06); }
+  .tl-date { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--rose); margin-bottom: 6px; }
+  .tl-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--deep); margin-bottom: 6px; }
+  .tl-text { font-size: 13px; color: #8a6a67; line-height: 1.7; }
+  .timeline-photo { width: 100%; border-radius: 16px; overflow: hidden; margin-bottom: 20px; margin-top: 8px; aspect-ratio: 4/3; background: linear-gradient(135deg, var(--blush) 0%, var(--soft) 100%); }
+  .timeline-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  @media (max-width: 600px) {
+    .letter-paper { padding: 40px 28px; }
+    .nav-dots { display: none; }
+    .menu-grid { grid-template-columns: 1fr; max-width: 370px; }
+    .timeline { padding-left: 36px; }
+    .tl-dot { left: -30px; }
+    .carousel-btn { width: 38px; height: 38px; font-size: 16px; }
+    .video-vertical-wrap { max-width: 280px; }
+  }
+</style>
+</head>
+<body>
+<div class="heart-bg" id="heartBg"></div>
+<div class="nav-dots" id="navDots"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page-cover">
+  <div class="cover-decoration">❤️   🤍   ❤️   🤍   ❤️</div>
+  <div class="cover-date">Октябрь 2025 — Апрель 2026</div>
+  <h1 class="cover-title">182 дня<br><em>тебя и меня</em></h1>
+  <p class="cover-subtitle">Маленькая история большой любви</p>
+  <button class="cover-btn" onclick="goTo('page-menu')">Открыть 🤍</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page-menu">
+  <h2 class="menu-title">Наша история</h2>
+  <p class="menu-sub">Выбери с чего начать</p>
+  <div class="menu-grid">
+    <div class="menu-card" onclick="goTo('page-story')"><span class="icon">🍁</span><div class="label">Как всё началось</div><div class="desc">Самый первый день, первый взгляд, первое слово</div></div>
+    <div class="menu-card" onclick="goTo('page-timeline')"><span class="icon">📅</span><div class="label">Наши моменты</div><div class="desc">Самые памятные и значимые запечатлённые моменты</div></div>
+    <div class="menu-card" onclick="goTo('page-album')"><span class="icon">📷</span><div class="label">Наш альбом</div><div class="desc">Любимые фотографии вместе</div></div>
+    <div class="menu-card" onclick="goTo('page-video')"><span class="icon">🎬</span><div class="label">Видео для тебя</div><div class="desc">Маленький фильм о нас</div></div>
+    <div class="menu-card" onclick="goTo('page-letter')"><span class="icon">💌</span><div class="label">Письмо тебе</div><div class="desc">Слова, которые я хочу сказать</div></div>
+    <div class="menu-card" onclick="goTo('page-moments')"><span class="icon">❤️</span><div class="label">Я люблю тебя за...</div><div class="desc">То, за что я тебя так полюбила</div></div>
+  </div>
+  <button class="back-btn" onclick="goTo('page-cover')">← Назад</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page inner-page" id="page-story">
+  <div class="section-header">
+    <span class="section-icon">❤️</span>
+    <h2 class="section-title">Как всё началось</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="story-block">
+    <div class="photo-placeholder static-photo" style="cursor:default;">
+      <img alt="Фото" src="foto.jpg">
+    </div>
+    <div class="story-text">
+      <div class="story-date">✦ Сентябрь 2025 · Первый день нашего знакомства</div>
+      <h3 class="story-heading">Тот самый день, когда всё изменилось</h3>
+      <p class="story-body">Помнишь тот день?
+В первый учебный вторник мы познакомились в толпе и сразу сдружились.
+Праздничный поход в Макдональдс, новая компания, смех, разговоры…
+и двое робких подростков на краю стола, которые смущённо переглядывались.
+
+Тогда ты ничего не взял себе из еды, и я поделилась своей.
+И именно тогда я поняла, что эта картошка на двоих окажется чем-то большим, чем просто дружелюбный жест.</p>
+    </div>
+  </div>
+  <div class="story-block">
+    <div class="photo-placeholder static-photo" style="cursor:default;">
+      <img alt="Фото" src="photo_2026-04-17_23-32-28.jpg">
+    </div>
+    <div class="story-text">
+      <div class="story-date">✦ Сентябрь 2025 · Первые совместные фото</div>
+      <h3 class="story-heading">Провожать до станции и фотографироваться становится неотъемлемой частью</h3>
+      <p class="story-body">Помнишь, как нам было неловко фотографироваться впервые? Наши первые снимки. Живые, настоящие, и с любовью</p>
+    </div>
+  </div>
+  <button class="back-btn" onclick="goTo('page-menu')">← Назад в меню</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page inner-page" id="page-timeline">
+  <div class="section-header"><span class="section-icon">📅</span><h2 class="section-title">Полгода вместе</h2><div class="section-line"></div></div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-date">Октябрь 2025</div><div class="tl-title">🚇 Путешествие</div><div class="tl-text">Наша первая далекая совместная поездка, дождливая осенняя Братислава</div></div></div>
+    <div class="timeline-photo"><img alt="Фото" src="photo_2026-04-17_23-44-20.jpg"></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-date">Октябрь 2025</div><div class="tl-title">🎬 Камера, мотор!</div><div class="tl-text">Первый совместный проект - интервью, которое нас сплотило и сделало начало учебного года ярче</div></div></div>
+    <div class="timeline-photo"><img alt="Фото" src="photo_2026-04-18_00-18-26.jpg"></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-date">Октябрь 2025</div><div class="tl-title">🎂 С Днем Рождения</div><div class="tl-text">Мой первый День Рождения с тобой. Первый сюрприз с любовью, который я до сих пор вспоминаю с улыбкой</div></div></div>
+    <div class="timeline-photo"><img alt="Фото" src="photo_2026-04-18_00-19-55.jpg"></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-date">Ноябрь 2025</div><div class="tl-title">❄️ Любовь греет</div><div class="tl-text">Наша первая зима, первый снег</div></div></div>
+    <div class="timeline-photo"><img alt="Фото" src="photo_2026-04-18_00-20-00.jpg"></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-date">Январь 2026</div><div class="tl-title">🎉 Куранты, шампанское, салюты</div><div class="tl-text">Первый Новый Год вместе. Забираем нашу любовь с собой в следующий наступающий год</div></div></div>
+    <div class="timeline-photo"><img alt="Фото" src="photo_2026-04-18_00-25-58.jpg"></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-date">Февраль 2026</div><div class="tl-title">🏛️ Встречай, Австрия</div><div class="tl-text">Первая серьёзная поездка на несколько дней, самые романтичные вечера, захватывающие пейзажи и самая большая любовь рядом</div></div></div>
+    <div class="timeline-photo"><img alt="Фото" src="photo_2026-04-18_00-20-09.jpg"></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-date">Февраль 2026</div><div class="tl-title">💘 С Днем Влюбленных</div><div class="tl-text">Мне не нужен повод или особенный день, чтобы показать, как сильно я тебя люблю</div></div></div>
+    <div class="timeline-photo"><img alt="Фото" src="photo_2026-04-18_00-20-14.jpg"></div>
+  </div>
+  <button class="back-btn" onclick="goTo('page-menu')">← Назад в меню</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page inner-page" id="page-album">
+  <div class="section-header"><span class="section-icon">📷</span><h2 class="section-title">Наш альбом</h2><div class="section-line"></div></div>
+  <div class="carousel-wrap">
+    <div class="carousel-container" id="carousel">
+      <div class="carousel-slide active"><img src="fo1.jpg" alt="Фото 1"></div>
+      <div class="carousel-slide"><img src="fo2.jpg" alt="Фото 2"></div>
+      <div class="carousel-slide"><img src="fo3.jpg" alt="Фото 3"></div>
+      <div class="carousel-slide"><img src="fo4.jpg" alt="Фото 4"></div>
+      <div class="carousel-slide"><img src="fo5.jpg" alt="Фото 5"></div>
+      <div class="carousel-slide"><img src="fo6.jpg" alt="Фото 6"></div>
+      <div class="carousel-slide"><img src="fo7.jpg" alt="Фото 7"></div>
+      <div class="carousel-slide"><img src="fo8.jpg" alt="Фото 8"></div>
+      <div class="carousel-slide"><img src="fo9.jpg" alt="Фото 9"></div>
+      <div class="carousel-slide"><img src="fo10.jpg" alt="Фото 10"></div>
+      <div class="carousel-slide"><img src="fo11.jpg" alt="Фото 11"></div>
+      <button class="carousel-btn prev" onclick="changeSlide(-1)">&#8592;</button>
+      <button class="carousel-btn next" onclick="changeSlide(1)">&#8594;</button>
+    </div>
+    <div class="carousel-counter" id="carouselCounter">1 / 11</div>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </div>
+  <p class="album-caption" style="margin-top:10px">Каждое фото — кусочек нашего счастья 💕</p>
+  <button class="back-btn" onclick="goTo('page-menu')" style="margin-top:30px">← Назад в меню</button>
+</div>
+
+<!-- PAGE 6: ВИДЕО — вертикальное -->
+<div class="page inner-page" id="page-video">
+  <div class="section-header">
+    <span class="section-icon">📽️</span>
+    <h2 class="section-title">Видео для тебя</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       ★ ВИДЕО: положи файл vi.mp4 рядом с html ★
+       Если видео называется иначе — замени "vi.mp4"
+       на нужное имя в строке src="vi.mp4" ниже
+  ═══════════════════════════════════════════════ -->
+  <div class="video-vertical-wrap">
+    <div class="video-vertical-inner">
+      <video
+        src="vi.mp4"
+        controls
+        playsinline
+        preload="metadata"
+      ></video>
+    </div>
+  </div>
+
+  <div class="story-block" style="max-width:680px">
+    <div class="story-text">
+      <div class="story-date">✦ Для тебя</div>
+      <h3 class="story-heading">Маленький фильм о нас</h3>
+      <p class="story-body">Кажется, будто наша маленькая история длинною в целую жизнь ❤️</p>
+    </div>
+  </div>
+  <button class="back-btn" onclick="goTo('page-menu')">← Назад в меню</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page inner-page" id="page-letter">
+  <div class="section-header"><span class="section-icon">💌</span><h2 class="section-title">Письмо тебе</h2><div class="section-line"></div></div>
+  <div class="letter-wrap">
+    <div class="letter-paper">
+      <div class="letter-to">Для тебя, мой любимый</div>
+      <div class="letter-body">
+        <p>Знаешь, я иногда думаю... а что было бы, если бы в тот день всё сложилось иначе? Если бы я пошла другой дорогой, опоздала или не пришла совсем?<br>Страшно даже представить.</p>
+        <br>
+        <p>Потому что теперь я не могу представить жизнь без тебя. Не потому что привыкла, а потому что ты стал её частью. Тихой, тёплой, самой важной частью.<br>Ты — это когда утром не страшно. Когда самый обычный день становится намного светлее просто потому, что ты в нем есть. Когда мне плохо — ты рядом, когда мне хорошо — я первым делом думаю о тебе.<br>Жизнь подарила мне тебя очень вовремя. Именно тогда, когда я, сама того не зная, больше всего нуждалась в ком-то настоящем, в ком-то своём.<br>И это ты.<br>Я не умею красиво говорить, ты это знаешь. Но я умею чувствовать. И я чувствую тебя каждой клеточкой, когда ты рядом, и когда тебя нет. Особенно когда тебя нет.<br>Ты любишь меня так, как я не умела принимать любовь. Терпеливо, по-настоящему и без условий. И я учусь у тебя этому каждый день.</p>
+        <br>
+        <p>Эти полгода были лучшими, что со мной случалось. Не потому что всё было идеально, а потому что они были с тобой.<br>Я хочу ещё много таких полугодий. И в каждом из них, в каждом месяце, в каждом дне, я хочу видеть тебя рядом. 🩷</p>
+        <br>
+        <p>Спасибо, что случился. Спасибо, что ты со мной. Спасибо, что каждый день выбираешь меня. Спасибо, что заботишься обо мне, любишь и поддерживаешь. Спасибо, что показал, что такое любить и быть любимой.</p>
+      </div>
+      <div class="letter-sign">С любовью, которой мне хватит на всю жизнь, твоя кися 🌸</div>
+    </div>
+  </div>
+  <button class="back-btn" onclick="goTo('page-menu')">← Назад в меню</button>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page inner-page" id="page-moments">
+  <div class="section-header"><span class="section-icon">✨</span><h2 class="section-title">Я люблю тебя за...</h2><div class="section-line"></div></div>
+  <div class="moments-list">
+    <div class="moment-item"><div class="moment-num">01</div><div class="moment-text"><h4>За твой смех</h4><p>Когда ты смеёшься, весь мир становится лучше.</p></div></div>
+    <div class="moment-item"><div class="moment-num">02</div><div class="moment-text"><h4>За то, что ты всегда рядом</h4><p>За терпение, заботу и внимание. С тобой я чувствую себя живой, в безопасности. Твоё плечо — самое надёжное, руки — самые трепетные, глаза — самые добрые.</p></div></div>
+    <div class="moment-item"><div class="moment-num">03</div><div class="moment-text"><h4>За маленькие жесты</h4><p>Утреннее «Доброе утро», подъём на час раньше, чтобы встретить меня с поезда, забота о том, не холодно ли мне, не голодна ли я, добралась ли домой. Нежные поцелуи в руку, влюблённый взгляд — это можно перечислять бесконечно.</p></div></div>
+    <div class="moment-item"><div class="moment-num">04</div><div class="moment-text"><h4>За то каким ты бываешь</h4><p>Грустный или весёлый, уставший или энергичный, сонный или бодрый — ты всегда остаёшься для меня самым особенным, любимым и неповторимым.</p></div></div>
+    <div class="moment-item"><div class="moment-num">05</div><div class="moment-text"><h4>За нашу историю</h4><p>За то, что каждый день делаешь меня счастливой, за каждый момент, проведённый вместе — они все особенные по-своему.</p></div></div>
+    <div class="moment-item" style="background: linear-gradient(135deg, #fff5f2, white);"><div class="moment-num" style="color:var(--rose)">06</div><div class="moment-text"><h4>Просто за то, что ты есть</h4><p>Больше ничего не нужно объяснять. Ты — это ты. И этого достаточно. За это я тебя и люблю 🩷</p></div></div>
+  </div>
+  <button class="back-btn" onclick="goTo('page-final')" style="background:var(--rose);color:white;border-color:var(--rose)">Финал 🌸</button>
+  <button class="back-btn" onclick="goTo('page-menu')" style="margin-top:12px">← Назад в меню</button>
+</div>
+
+<!-- PAGE 9 -->
+<div class="page" id="page-final">
+  <div class="final-hearts">🌸🩷🌸</div>
+  <h2 class="final-title">Полгода —<br><em>это только</em><br>начало</h2>
+  <p class="final-text">Каждый день с тобой — это подарок. Спасибо что ты есть. Спасибо за эти 182 дня. С нетерпением жду следующих... и всех остальных. 💕</p>
+  <div class="final-btns">
+    <button class="btn-primary" onclick="launchConfetti()">Отпраздновать! 🎉</button>
+    <button class="btn-outline" onclick="goTo('page-menu')">Смотреть снова</button>
+  </div>
+</div>
+
+<script>
+  const pages = ['page-cover','page-menu','page-story','page-timeline','page-album','page-video','page-letter','page-moments','page-final'];
+  let current = 0;
+  function goTo(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    current = pages.indexOf(id);
+    updateDots();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const navDots = document.getElementById('navDots');
+  pages.forEach((id, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goTo(id);
+    navDots.appendChild(dot);
+  });
+  function updateDots() { document.querySelectorAll('.dot').forEach((d, i) => { d.classList.toggle('active', i === current); }); }
+  const heartBg = document.getElementById('heartBg');
+  const emojis = ['&#127800;','&#128149;','✨','??','??','??'];
+  for (let i = 0; i < 18; i++) {
+    const span = document.createElement('span');
+    span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    span.style.left = Math.random() * 100 + '%';
+    span.style.animationDuration = (8 + Math.random() * 12) + 's';
+    span.style.animationDelay = (Math.random() * 10) + 's';
+    span.style.fontSize = (12 + Math.random() * 14) + 'px';
+    heartBg.appendChild(span);
+  }
+  let slideIndex = 0;
+  const slides = document.querySelectorAll('.carousel-slide');
+  const total = slides.length;
+  const counter = document.getElementById('carouselCounter');
+  const dotsWrap = document.getElementById('carouselDots');
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goToSlide(i);
+    dotsWrap.appendChild(d);
+  });
+  function updateCarousel() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === slideIndex));
+    counter.textContent = (slideIndex + 1) + ' / ' + total;
+    document.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === slideIndex));
+  }
+  function changeSlide(dir) { slideIndex = (slideIndex + dir + total) % total; updateCarousel(); }
+  function goToSlide(i) { slideIndex = i; updateCarousel(); }
+  const carouselEl = document.getElementById('carousel');
+  let touchStartX = 0;
+  carouselEl.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+  carouselEl.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) changeSlide(diff > 0 ? 1 : -1);
+  });
+  function launchConfetti() {
+    for (let i = 0; i < 80; i++) {
+      const el = document.createElement('span');
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.cssText = `position:fixed;left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${20+Math.random()*24}px;pointer-events:none;animation:fadeIn 0.3s ease,floatUp ${2+Math.random()*3}s ease forwards;z-index:9999;`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+  }
+</script>
+</body>
+</html>
